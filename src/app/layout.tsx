@@ -1,6 +1,15 @@
+import SidebarLayout from '@/Components/Layout/SidebarLayout';
+import WalletFuncProvider from '@/context/WalletFuncProvider';
+import AppWalletProvider from '@/context/WalletProvider';
+
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Montserrat, Roboto, Rubik_Dirt, Cal_Sans } from "next/font/google";
+import { useState, createContext, useContext } from 'react';
+
 import "./globals.css";
+import Sidebar from "@/Components/Layout/Sidebar";
+import Footer from "@/Components/Layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +19,30 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-montserrat",
+});
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  variable: "--font-roboto",
+});
+
+const rubikDirt = Rubik_Dirt({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-rubik-dirt",
+});
+
+const calSans = Cal_Sans({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-calsans",
 });
 
 export const metadata: Metadata = {
@@ -25,9 +58,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${roboto.variable} ${rubikDirt.variable} ${calSans.variable} antialiased`}
       >
-        {children}
+      <AppWalletProvider>
+        <WalletFuncProvider>
+        <SidebarLayout>
+          {children}
+        </SidebarLayout>
+        <Footer />
+        </WalletFuncProvider>
+        </AppWalletProvider>
       </body>
     </html>
   );
